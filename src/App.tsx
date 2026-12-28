@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import Layout from "./pages/Layout";
 import Profile from "./pages/Profile/Profile";
 import Authorization from "./Auth/Authorization";
@@ -20,6 +20,10 @@ import UserProfile from "./pages/Posts/UserProfile";
 function App() {
   const Router = createBrowserRouter(
     [
+      {
+        path: "/",
+        element: <Navigate to="/auth/login" replace />,
+      },
       {
         path: "auth",
         element: (
