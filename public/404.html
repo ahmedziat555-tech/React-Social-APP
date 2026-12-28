@@ -4,19 +4,15 @@
     <meta charset="UTF-8" />
     <title>Redirecting...</title>
     <script>
-      const segmentCount = 1;
+      const base = "/React-Social-APP";
+      const path = window.location.pathname;
 
-      const location = window.location;
-      const pathSegments = location.pathname.split("/");
+      const route = path.startsWith(base) ? path.slice(base.length) : path;
 
-      const repo = "/" + pathSegments[1];
+      const redirect = route + window.location.search + window.location.hash;
 
-      const route = pathSegments.slice(segmentCount + 1).join("/");
-
-      const redirect = route + location.search + location.hash;
-
-      location.replace(
-        location.origin + repo + "/?redirect=" + encodeURIComponent(redirect),
+      window.location.replace(
+        base + "/?redirect=" + encodeURIComponent(redirect),
       );
     </script>
   </head>
