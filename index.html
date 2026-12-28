@@ -17,7 +17,11 @@
         const redirect = params.get("redirect");
 
         if (redirect) {
-          window.history.replaceState(null, "", "/React-Social-APP" + redirect);
+          window.history.replaceState(
+            null,
+            "",
+            "/React-Social-APP/" + redirect,
+          );
         }
       })();
     </script>
