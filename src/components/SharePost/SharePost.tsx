@@ -8,7 +8,7 @@ import axios from "axios";
 
 export default function SharePost({ postId }: { postId: string }) {
   const { token } = useContext(AuthContext);
-  const [body, setBody] = useState("Sharing this great post @mentor_user");
+  const [body, _] = useState("Sharing this great post @mentor_user");
 
   const { mutate, isPending } = useMutation({
     mutationKey: ["sharePost", postId],

@@ -34,7 +34,7 @@ const LoginSchema = zod.object({
 type LoginValues = zod.infer<typeof LoginSchema>;
 
 export default function Login() {
-  const [loading, setloading] = useState(false);
+  const [loading, _] = useState(false);
 
   const {
     handleSubmit,

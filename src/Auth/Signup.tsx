@@ -78,7 +78,7 @@ const RegisterSchema = zod
 type RegisterValues = zod.infer<typeof RegisterSchema>;
 
 export default function Signup() {
-  const [loading, setLoading] = useState(false);
+  const [loading, _] = useState(false);
 
   const {
     handleSubmit,

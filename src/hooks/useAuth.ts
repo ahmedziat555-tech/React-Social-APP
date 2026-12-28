@@ -12,7 +12,7 @@ export function useAuth(
 ) {
   const { SetTokenData } = useContext(AuthContext);
   const nav = useNavigate();
-  const [loading, setloading] = useState(false);
+  const [_, setloading] = useState(false);
   // data => login or register
   async function submitForm(
     data: Pick<FormValues, "email" | "password"> | FormValues,

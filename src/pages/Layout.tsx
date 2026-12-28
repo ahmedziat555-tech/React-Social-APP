@@ -4,7 +4,7 @@ import Navbarr from "../components/Navbar";
 export default function Layout() {
   return (
     <>
-      <Navbarr userName="Ahmed Ziat" />
+      <Navbarr />
       <Outlet />
     </>
   );

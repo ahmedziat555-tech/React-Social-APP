@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 import { LuThumbsUp } from "react-icons/lu";
 
 export default function LikePost({ postId }: { postId: string }) {
-  const [liked, setLiked] = useState(false);
+  const [_, setLiked] = useState(false);
 
   const { token } = useContext(AuthContext);
   const query = useQueryClient();
