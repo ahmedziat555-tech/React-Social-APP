@@ -18,67 +18,72 @@ import ChangePassword from "./pages/Setting/ChangePassword";
 import UserProfile from "./pages/Posts/UserProfile";
 // import { Offline, Online } from "react-detect-offline";
 function App() {
-  const Router = createBrowserRouter([
-    {
-      path: "auth",
-      element: (
-        <AuthProtectedRoute>
-          <Authorization />
-        </AuthProtectedRoute>
-      ),
-      children: [
-        { index: true, element: <Login /> },
-        { path: "login", element: <Login /> },
-        { path: "signup", element: <Signup /> },
-        {
-          path: "*",
-          element: <NotFound />,
-        },
-      ],
-    },
-    {
-      path: "dashboard",
-      element: (
-        <ProtectedRouting>
-          <Layout />
-        </ProtectedRouting>
-      ),
-      children: [
-        {
-          index: true,
-          element: <Feed />,
-        },
+  const Router = createBrowserRouter(
+    [
+      {
+        path: "auth",
+        element: (
+          <AuthProtectedRoute>
+            <Authorization />
+          </AuthProtectedRoute>
+        ),
+        children: [
+          { index: true, element: <Login /> },
+          { path: "login", element: <Login /> },
+          { path: "signup", element: <Signup /> },
+          {
+            path: "*",
+            element: <NotFound />,
+          },
+        ],
+      },
+      {
+        path: "dashboard",
+        element: (
+          <ProtectedRouting>
+            <Layout />
+          </ProtectedRouting>
+        ),
+        children: [
+          {
+            index: true,
+            element: <Feed />,
+          },
 
-        {
-          path: "feed",
-          element: <Feed />,
-        },
-        {
-          path: "*",
-          element: <NotFound />,
-        },
-      ],
-    },
+          {
+            path: "feed",
+            element: <Feed />,
+          },
+          {
+            path: "*",
+            element: <NotFound />,
+          },
+        ],
+      },
+      {
+        path: "user",
+        element: (
+          <ProtectedRouting>
+            <UserLayout />
+          </ProtectedRouting>
+        ),
+        children: [
+          { path: "setting", element: <ChangePassword /> },
+          { path: "postdetails/:postId", element: <PostDetails /> },
+          { path: "profile", element: <Profile /> },
+          { path: "profile/:userId", element: <UserProfile /> },
+          { path: "notifications", element: <Notifications /> },
+          {
+            path: "*",
+            element: <NotFound />,
+          },
+        ],
+      },
+    ],
     {
-      path: "user",
-      element: (
-        <ProtectedRouting>
-          <UserLayout />
-        </ProtectedRouting>
-      ),
-      children: [
-        { path: "setting", element: <ChangePassword /> },
-        { path: "postdetails/:postId", element: <PostDetails /> },
-        { path: "profile", element: <Profile /> },
-        { path: "profile/:userId", element: <UserProfile /> },
-        { path: "notifications", element: <Notifications /> },
-        {
-          path: "*",
-          element: <NotFound />,
-        },
-      ],
+      basename: "/React-Social-APP",
     },
-  ]);
+  );
 
   return (
     <>
